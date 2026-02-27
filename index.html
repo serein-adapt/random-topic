@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎲 Random Topic Generator · For Students</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(145deg, #f0f4ff 0%, #e6eeff 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            width: 100%;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.02em;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .header p {
+            color: #2c3e50;
+            font-size: 1.2rem;
+            margin-top: 8px;
+            opacity: 0.8;
+        }
+
+        .topic-card {
+            background: white;
+            border-radius: 60px;
+            padding: 50px 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 30px 50px -20px #1e3c7280;
+            text-align: center;
+            border: 4px solid white;
+            transition: all 0.3s ease;
+            animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.9); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .category-badge {
+            display: inline-block;
+            background: #e6f0ff;
+            color: #1e3c72;
+            padding: 8px 24px;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+            border: 1px solid #b8d1ff;
+        }
+
+        .topic-text {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #0a1a2f;
+            line-height: 1.4;
+            margin-bottom: 25px;
+            word-break: break-word;
+        }
+
+        @media (max-width: 600px) {
+            .topic-text {
+                font-size: 1.8rem;
+            }
+        }
+
+        .button-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+            margin: 30px 0 20px;
+        }
+
+        .cat-btn {
+            background: white;
+            border: none;
+            padding: 14px 24px;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.15s;
+            box-shadow: 0 5px 15px -5px #94a3b8;
+            border: 1px solid #d9e2ef;
+            flex: 1 1 auto;
+            min-width: 120px;
+            color: #1e293b;
+        }
+
+        .cat-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 20px -10px #62748c;
+        }
+
+        .cat-btn.primary {
+            background: #1e3c72;
+            color: white;
+            border: none;
+            box-shadow: 0 8px 18px -6px #1e3c72;
+        }
+
+        .cat-btn.primary:hover {
+            background: #2a4a8a;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+
+        .action-btn {
+            background: white;
+            border: 2px solid #d0ddee;
+            padding: 14px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.1s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #1e293b;
+        }
+
+        .action-btn:hover {
+            background: #f1f5f9;
+            border-color: #a5c0e0;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            color: #4b5563;
+            font-size: 0.9rem;
+        }
+
+        .credit {
+            font-size: 0.8rem;
+            opacity: 0.7;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>
+                <span>💡</span> Topic Generator
+            </h1>
+            <p>Stuck? Pick a category and get inspired</p>
+        </div>
+
+        <!-- Main display card -->
+        <div class="topic-card" id="topicCard">
+            <div class="category-badge" id="categoryDisplay">Essay</div>
+            <div class="topic-text" id="topicDisplay">The impact of social media on communication</div>
+        </div>
+
+        <!-- Category buttons -->
+        <div class="button-grid">
+            <button class="cat-btn" data-category="essay">📝 Essay</button>
+            <button class="cat-btn" data-category="presentation">🎤 Presentation</button>
+            <button class="cat-btn" data-category="science">🔬 Science</button>
+            <button class="cat-btn" data-category="debate">⚖️ Debate</button>
+            <button class="cat-btn" data-category="creative">✍️ Creative</button>
+        </div>
+
+        <!-- Random any and action buttons -->
+        <div style="text-align: center;">
+            <button class="cat-btn primary" id="randomAnyBtn" style="min-width: 200px;">🎲 Random Any Category</button>
+        </div>
+
+        <div class="action-buttons">
+            <button class="action-btn" id="copyBtn">📋 Copy Topic</button>
+            <button class="action-btn" id="refreshBtn">🔄 Another One</button>
+        </div>
+
+        <div class="footer">
+            ⚡ Click a category or hit "Another One" — topics are built-in
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            // ---------- HARD-CODED TOPIC LISTS (internal, not customizable) ----------
+            const topics = {
+                essay: [
+                    "The impact of social media on communication",
+                    "Should school uniforms be mandatory?",
+                    "The importance of learning a second language",
+                    "How has technology changed education?",
+                    "The benefits and drawbacks of remote learning",
+                    "Should voting be compulsory?",
+                    "The role of art in society",
+                    "Is climate change the biggest threat to humanity?",
+                    "The influence of video games on young people",
+                    "Should homework be abolished?",
+                    "The ethics of artificial intelligence",
+                    "How to reduce plastic waste in oceans",
+                    "The importance of mental health awareness in schools",
+                    "Should college education be free?",
+                    "The impact of fast fashion on the environment"
+                ],
+                presentation: [
+                    "How to start a small business as a teen",
+                    "The history of the Olympics",
+                    "Amazing facts about the human brain",
+                    "How solar panels work",
+                    "The life cycle of a butterfly",
+                    "Famous women in science",
+                    "How to manage money as a student",
+                    "The secrets of the pyramids",
+                    "How vaccines work",
+                    "The future of electric cars",
+                    "Endangered species in your country",
+                    "How to build a website for beginners",
+                    "The science behind dreams",
+                    "Famous inventors and their failures",
+                    "How to reduce stress before exams"
+                ],
+                science: [
+                    "Can we live on Mars?",
+                    "How does photosynthesis work?",
+                    "The theory of evolution explained",
+                    "What causes earthquakes?",
+                    "The science of baking a cake",
+                    "How do vaccines protect us?",
+                    "Black holes: what are they?",
+                    "The water cycle and climate change",
+                    "Why do we need sleep?",
+                    "Renewable energy sources compared",
+                    "How do airplanes fly?",
+                    "The periodic table: fun facts",
+                    "What is DNA?",
+                    "Volcanoes: how and why they erupt",
+                    "The future of genetic engineering"
+                ],
+                debate: [
+                    "This house believes that social media does more harm than good",
+                    "Should animals be used for scientific research?",
+                    "Is a university degree necessary for success?",
+                    "Should the voting age be lowered to 16?",
+                    "Is homework beneficial to student learning?",
+                    "Should plastic bags be banned worldwide?",
+                    "Is artificial intelligence a threat to humanity?",
+                    "Should school start times be later?",
+                    "Is it ethical to eat meat?",
+                    "Should countries accept more refugees?",
+                    "Is online learning as effective as in-person?",
+                    "Should cell phones be allowed in classrooms?",
+                    "Is space exploration worth the cost?",
+                    "Should governments control the internet?",
+                    "Is competitive sports good for kids?"
+                ],
+                creative: [
+                    "Write a story about a door that leads to another dimension",
+                    "A poem about the changing seasons",
+                    "You wake up with a superpower — what happens next?",
+                    "Describe a world where books are illegal",
+                    "Write from the perspective of a tree in a city",
+                    "A dialogue between the sun and the moon",
+                    "Create a myth about why stars twinkle",
+                    "A day in the life of a time traveler",
+                    "Write about a friendship between two unlikely animals",
+                    "A letter from the future to your present self",
+                    "Describe a color to someone who has never seen it",
+                    "A story that begins with 'The last cookie was gone'",
+                    "Imagine you can talk to objects — what does your phone say?",
+                    "Write a haiku about school life",
+                    "A fairy tale with a modern twist"
+                ]
+            };
+
+            // Flatten all topics for "Random Any" category
+            const allTopics = [
+                ...topics.essay,
+                ...topics.presentation,
+                ...topics.science,
+                ...topics.debate,
+                ...topics.creative
+            ];
+
+            // Map category keys to display names
+            const categoryNames = {
+                essay: 'Essay',
+                presentation: 'Presentation',
+                science: 'Science',
+                debate: 'Debate',
+                creative: 'Creative Writing'
+            };
+
+            // DOM elements
+            const topicDisplay = document.getElementById('topicDisplay');
+            const categoryDisplay = document.getElementById('categoryDisplay');
+            const topicCard = document.getElementById('topicCard');
+            const categoryBtns = document.querySelectorAll('.cat-btn[data-category]');
+            const randomAnyBtn = document.getElementById('randomAnyBtn');
+            const copyBtn = document.getElementById('copyBtn');
+            const refreshBtn = document.getElementById('refreshBtn');
+
+            // Current state
+            let currentCategory = 'essay';
+            let currentTopic = topics.essay[0];
+
+            // Function to get random topic from a specific category
+            function getRandomTopicFromCategory(category) {
+                const list = topics[category];
+                const randomIndex = Math.floor(Math.random() * list.length);
+                return list[randomIndex];
+            }
+
+            // Function to get random topic from all categories
+            function getRandomTopicFromAll() {
+                const randomIndex = Math.floor(Math.random() * allTopics.length);
+                return allTopics[randomIndex];
+            }
+
+            // Function to find which category a topic belongs to (for "Random Any")
+            function findCategoryForTopic(topic) {
+                for (const [cat, list] of Object.entries(topics)) {
+                    if (list.includes(topic)) {
+                        return cat;
+                    }
+                }
+                return 'essay'; // fallback
+            }
+
+            // Update display with new topic and category
+            function setNewTopic(topic, category = null) {
+                // If category not provided, try to find it
+                if (!category) {
+                    category = findCategoryForTopic(topic);
+                }
+                
+                currentTopic = topic;
+                currentCategory = category;
+
+                // Trigger animation by removing and adding class
+                topicCard.style.animation = 'none';
+                topicCard.offsetHeight; // reflow
+                topicCard.style.animation = 'popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275)';
+
+                // Update text
+                topicDisplay.textContent = topic;
+                categoryDisplay.textContent = categoryNames[category] || category;
+            }
+
+            // Event: category button click
+            categoryBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const category = btn.dataset.category;
+                    const newTopic = getRandomTopicFromCategory(category);
+                    setNewTopic(newTopic, category);
+                });
+            });
+
+            // Event: Random Any Category
+            randomAnyBtn.addEventListener('click', () => {
+                const newTopic = getRandomTopicFromAll();
+                setNewTopic(newTopic);
+            });
+
+            // Event: Refresh (Another One) — repeats current category
+            refreshBtn.addEventListener('click', () => {
+                const newTopic = getRandomTopicFromCategory(currentCategory);
+                setNewTopic(newTopic, currentCategory);
+            });
+
+            // Event: Copy topic to clipboard
+            copyBtn.addEventListener('click', () => {
+                const textToCopy = `${topicDisplay.textContent} (${categoryDisplay.textContent})`;
+                navigator.clipboard.writeText(textToCopy).then(() => {
+                    // Visual feedback
+                    const originalText = copyBtn.innerHTML;
+                    copyBtn.innerHTML = '✅ Copied!';
+                    setTimeout(() => {
+                        copyBtn.innerHTML = originalText;
+                    }, 2000);
+                }).catch(() => {
+                    alert('Could not copy to clipboard');
+                });
+            });
+
+            // Initialize with a random topic
+            const initialTopic = getRandomTopicFromCategory('essay');
+            setNewTopic(initialTopic, 'essay');
+        })();
+    </script>
+</body>
+</html>
